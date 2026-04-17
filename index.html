@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Perda do Enlace – COP Rede</title>
+  <meta name="description" content="Sistema de cálculo de perda de potência óptica para identificação de atenuações no enlace de fibra óptica – COP Rede Claro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-logo">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+            <path d="M8 18C8 13.5 11 10 15 10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M28 18C28 22.5 25 26 21 26" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="3" fill="white"/>
+            <path d="M12 14L16 18M20 18L24 22" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E30613"/>
+                <stop offset="1" stop-color="#A50010"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Calculadora de Perda</span>
+          <span class="brand-sub">COP Rede – Claro</span>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Treinamento 1 · Ponto COP Rede Nº 11
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="page-main">
+
+    <!-- HERO INFO -->
+    <section class="hero-section">
+      <div class="hero-formula">
+        <div class="formula-card">
+          <span class="formula-label">Perda por Km</span>
+          <span class="formula-eq">Perda × Km = <em>Perda Total</em> ÷ <em>Distância Total</em></span>
+        </div>
+        <div class="formula-divider">|</div>
+        <div class="formula-card">
+          <span class="formula-label">Potência Nominal do Node</span>
+          <span class="formula-eq">PN = TX HUB − PT − <em>1 dB</em></span>
+        </div>
+        <div class="formula-divider">|</div>
+        <div class="formula-card">
+          <span class="formula-label">Referência de Atenuação</span>
+          <span class="formula-eq">Normal: <em>0,3</em> ou <em>0,4 dB/km</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <div class="content-grid">
+
+      <!-- ===== LEFT PANEL: CALCULATOR ===== -->
+      <div class="panel panel--calc">
+        <div class="panel-header">
+          <div class="panel-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          </div>
+          <h2 class="panel-title">Cálculo do Enlace</h2>
+          <span class="panel-subtitle">Sentido HUB → Node</span>
+        </div>
+
+        <div class="steps-wrapper">
+
+          <!-- STEP 1 -->
+          <div class="step-card" id="step-1">
+            <div class="step-number">1</div>
+            <div class="step-body">
+              <label class="field-label" for="tx-hub">Potência transmitida pelo HUB (TX HUB)</label>
+              <div class="input-group">
+                <input type="number" id="tx-hub" class="field-input" placeholder="Ex: 0" step="0.1" />
+                <span class="input-unit">dBm</span>
+              </div>
+              <p class="step-hint">Valor de potência transmitida pelo transmissor óptico do HUB.</p>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step-card" id="step-2">
+            <div class="step-number">2</div>
+            <div class="step-body">
+              <label class="field-label" for="distancia">Distância total do enlace</label>
+              <div class="input-tabs">
+                <button class="tab-btn" id="tab-km" onclick="setDistUnit('km')">km</button>
+                <button class="tab-btn tab-btn--active" id="tab-m" onclick="setDistUnit('m')">metros (OTDR)</button>
+              </div>
+              <div class="input-group">
+                <input type="number" id="distancia" class="field-input" placeholder="Ex: 11916" step="1" min="0" />
+                <span class="input-unit" id="dist-unit-label">m</span>
+              </div>
+              <div id="dist-converted" class="vdc-result hidden">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                Convertido: <strong id="dist-km-value">—</strong> km
+              </div>
+              <p class="step-hint">Use <strong>metros</strong> para colar diretamente o valor do OTDR (ex: 11916m → 11,916 km).</p>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="step-card" id="step-3">
+            <div class="step-number">3</div>
+            <div class="step-body">
+              <label class="field-label" for="perda-total">Perda total do enlace (PT)</label>
+              <div class="input-group">
+                <input type="number" id="perda-total" class="field-input" placeholder="Ex: 7.15" step="0.01" min="0" />
+                <span class="input-unit">dB</span>
+              </div>
+              <p class="step-hint">Valor total do OTDR (ex: <em>11.916m / 7.15dB</em> → insira 7.15).</p>
+            </div>
+          </div>
+
+          <!-- STEP 3b – OTDR EVENT (optional) -->
+          <div class="step-card step-card--otdr" id="step-3b">
+            <div class="step-number step-number--opt">+</div>
+            <div class="step-body">
+              <label class="field-label">Evento de atenuação pontual <span class="opt-badge">Opcional · OTDR</span></label>
+              <div class="otdr-event-grid">
+                <div class="otdr-col">
+                  <span class="otdr-col-label">Atenuação</span>
+                  <div class="input-group">
+                    <input type="number" id="evento-db" class="field-input" placeholder="Ex: 0.7" step="0.01" min="0" />
+                    <span class="input-unit">dB</span>
+                  </div>
+                </div>
+                <div class="otdr-col">
+                  <span class="otdr-col-label">Distância do evento</span>
+                  <div class="input-group">
+                    <input type="number" id="evento-dist" class="field-input" placeholder="Ex: 2032" step="1" min="0" />
+                    <span class="input-unit">m</span>
+                  </div>
+                </div>
+              </div>
+              <div class="result-display otdr-result hidden" id="otdr-event-result">—</div>
+              <p class="step-hint">Evento específico do OTDR (ex: <em>Atenuação de 0,7dB em 2.032m</em>). Acima de 0,5 dB indica emenda ou conector com problema.</p>
+            </div>
+          </div>
+
+          <!-- STEP 4 (auto-calculated) -->
+          <div class="step-card step-card--auto" id="step-4">
+            <div class="step-number">4</div>
+            <div class="step-body">
+              <label class="field-label">Perda por km <span class="auto-badge">Calculado</span></label>
+              <div class="result-display" id="perda-km-display">—</div>
+              <div class="reference-row">
+                <span class="ref-label">Referência normal:</span>
+                <span class="ref-chip ref-chip--ok">≤ 0,4 dB/km</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5 -->
+          <div class="step-card" id="step-5">
+            <div class="step-number">5</div>
+            <div class="step-body">
+              <label class="field-label" for="potencia-node">Nível de potência no node</label>
+              <div class="input-tabs">
+                <button class="tab-btn tab-btn--active" id="tab-dbm" onclick="setInputMode('dbm')">dBm</button>
+                <button class="tab-btn" id="tab-vdc" onclick="setInputMode('vdc')">VDC (mV)</button>
+              </div>
+              <div id="node-input-dbm" class="input-group">
+                <input type="number" id="potencia-node-dbm" class="field-input" placeholder="Ex: -7.5" step="0.1" />
+                <span class="input-unit">dBm</span>
+              </div>
+              <div id="node-input-vdc" class="input-group hidden">
+                <input type="number" id="potencia-node-vdc" class="field-input" placeholder="Ex: 0.9" step="0.01" min="0" />
+                <span class="input-unit">VDC</span>
+              </div>
+              <div id="vdc-converted" class="vdc-result hidden">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                Convertido: <strong id="vdc-dbm-value">—</strong> dBm
+              </div>
+              <p class="step-hint">Quando o técnico informar VDC, use a tabela de conversão ao lado.</p>
+            </div>
+          </div>
+
+          <!-- STEP 6 (auto-calculated) -->
+          <div class="step-card step-card--auto" id="step-6">
+            <div class="step-number">6</div>
+            <div class="step-body">
+              <label class="field-label">Potência Nominal do Node (PN) <span class="auto-badge">Calculado</span></label>
+              <div class="formula-inline">TX HUB − PT − 1 dB</div>
+              <div class="result-display" id="pn-display">—</div>
+            </div>
+          </div>
+
+        </div><!-- /steps-wrapper -->
+
+        <!-- CALCULATE BUTTON -->
+        <button class="btn-calc" id="btn-calculate" onclick="calcular()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Calcular Enlace
+        </button>
+
+        <!-- RESET -->
+        <button class="btn-reset" id="btn-reset" onclick="resetar()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+          Limpar campos
+        </button>
+
+      </div><!-- /panel--calc -->
+
+      <!-- ===== RIGHT PANEL: RESULTS + TABLE ===== -->
+      <div class="panel-right">
+
+        <!-- RESULT CARD -->
+        <div class="result-panel" id="result-panel">
+          <div class="result-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Resultado da Análise</span>
+          </div>
+          <div class="result-empty" id="result-empty">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.3"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+            <p>Preencha os campos e clique em<br/><strong>Calcular Enlace</strong></p>
+          </div>
+          <div class="result-content hidden" id="result-content">
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label">Perda por km</span>
+                <span class="kpi-value" id="res-perda-km">—</span>
+                <span class="kpi-unit">dB/km</span>
+                <div class="kpi-status" id="res-perda-status"></div>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Potência Nominal (PN)</span>
+                <span class="kpi-value" id="res-pn">—</span>
+                <span class="kpi-unit">dBm</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Potência no Node</span>
+                <span class="kpi-value" id="res-node-power">—</span>
+                <span class="kpi-unit">dBm</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Variação de Potência</span>
+                <span class="kpi-value" id="res-variacao">—</span>
+                <span class="kpi-unit">dB</span>
+                <div class="kpi-status" id="res-variacao-status"></div>
+              </div>
+            </div>
+
+            <!-- STATUS BANNER -->
+            <div class="status-banner" id="status-banner">
+              <div class="status-icon" id="status-icon"></div>
+              <div class="status-text">
+                <strong id="status-label">—</strong>
+                <span id="status-desc">—</span>
+              </div>
+            </div>
+
+            <!-- ANALYSIS BULLETS -->
+            <ul class="analysis-list" id="analysis-list"></ul>
+
+          </div>
+        </div>
+
+        <!-- VDC CONVERSION TABLE -->
+        <div class="table-panel">
+          <div class="panel-header">
+            <div class="panel-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            </div>
+            <h2 class="panel-title">Conversão VDC → dBm</h2>
+            <span class="panel-subtitle">10³ log (mV/V)</span>
+          </div>
+          <div class="table-scroll">
+            <table class="conv-table" id="conv-table">
+              <thead>
+                <tr>
+                  <th>dBm</th>
+                  <th>mW</th>
+                  <th>VDC</th>
+                  <th>Faixa</th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /panel-right -->
+    </div><!-- /content-grid -->
+
+    <!-- DIAGRAM SECTION -->
+    <section class="diagram-section">
+      <h2 class="section-title">Diagrama do Enlace</h2>
+      <div class="diagram-card">
+        <div class="diagram-inner" id="diagram-inner">
+          <div class="diag-node diag-hub">
+            <div class="diag-node-icon">📡</div>
+            <div class="diag-node-label">TX HUB</div>
+            <div class="diag-node-value" id="diag-txhub">— dBm</div>
+          </div>
+
+          <div class="diag-fiber">
+            <div class="fiber-line"></div>
+            <div class="fiber-info">
+              <div class="fiber-dist" id="diag-dist">— km</div>
+              <div class="fiber-loss" id="diag-loss">Perda: — dB</div>
+            </div>
+          </div>
+
+          <div class="diag-node diag-node-end">
+            <div class="diag-node-icon">🔌</div>
+            <div class="diag-node-label">NODE</div>
+            <div class="diag-node-value" id="diag-pn">PN: — dBm</div>
+            <div class="diag-node-measured" id="diag-measured">Medido: — dBm</div>
+            <div class="diag-node-status" id="diag-status-dot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>COP Rede Claro · Calculadora de Perda do Enlace · Baseado no Treinamento 1 – Ponto COP Rede Nº 11</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
