@@ -314,10 +314,21 @@ function calcular() {
   else if (perdaKm <= 0.9) pkmFaixa = 'intermit';
   else                     pkmFaixa = 'critico';
 
-  // Status geral: pior entre as duas métricas
-  const statusFaixa = varFaixa
+  // Classificação do evento OTDR pontual (se informado)
+  let eventoFaixa = null;
+  if (!isNaN(eventoDb)) {
+    if      (eventoDb <= 0.3) eventoFaixa = 'ideal';
+    else if (eventoDb <= 0.5) eventoFaixa = 'alerta';
+    else                      eventoFaixa = 'critico'; // emenda/conector com problema
+  }
+
+  // Status geral: pior entre perda/km, variação e evento OTDR
+  let statusFaixa = varFaixa
     ? worstFaixa(pkmFaixa, varFaixa)
     : pkmFaixa;
+  if (eventoFaixa) {
+    statusFaixa = worstFaixa(statusFaixa, eventoFaixa);
+  }
 
   // ==== ATUALIZA UI ====
   renderResults({ txHub, distancia, pt, perdaKm, pn, nodePower, variacao, pkmFaixa, varFaixa, statusFaixa, eventoDb, eventoDistM });
